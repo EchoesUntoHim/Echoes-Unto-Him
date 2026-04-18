@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about a registered user",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "url" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt", "updatedAt"]
+    },
+    "Track": {
+      "title": "Music Track",
+      "description": "Information about a generated music track",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user ID of the creator" },
+        "title": { "type": "string", "description": "The title of the track" },
+        "author": { "type": "string", "description": "The displayed author name" },
+        "url": { "type": "string", "format": "url", "description": "The URL to the audio file in Firebase Storage" },
+        "prompt": { "type": "string", "description": "The prompt used to generate the track" },
+        "genre": { "type": "string" },
+        "mood": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "url", "createdAt"]
+    },
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "Content for the Worship Blog",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user ID of the author" },
+        "title": { "type": "string", "description": "Title of the post" },
+        "content": { "type": "string", "description": "Markdown or HTML content of the post" },
+        "imageUrl": { "type": "string", "format": "url", "description": "Cover image URL" },
+        "youtubeLink": { "type": "string", "format": "url", "description": "Linked YouTube URL" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "content", "createdAt", "updatedAt"]
+    },
+    "ArrangedTrack": {
+      "title": "Arranged Track",
+      "description": "An arranged version of a song",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user ID of the arranger" },
+        "title": { "type": "string", "description": "Title of the track" },
+        "mode": { "type": "string", "description": "The arrangement mode used" },
+        "url": { "type": "string", "format": "url", "description": "URL to the audio file in Firebase Storage" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "url", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/tracks/{trackId}": {
+      "schema": "Track",
+      "description": "Collection of generated music tracks"
+    },
+    "/blogPosts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Collection of blog posts"
+    },
+    "/arranged_tracks/{arrangedTrackId}": {
+      "schema": "ArrangedTrack",
+      "description": "Collection of arranged tracks"
+    }
+  }
+}
